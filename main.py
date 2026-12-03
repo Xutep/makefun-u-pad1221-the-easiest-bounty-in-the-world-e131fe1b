@@ -33,8 +33,21 @@ WORD = "defenestration"
 
 OUTPUT_PATH = "/output/entry.txt"
 
+# The gate allows 1-280 characters of UTF-8 text, not only whitespace,
+# and the judge's first criterion is that the entry is exactly one
+# real word. Fail loudly rather than submit an entry that cannot win.
+MAX_ENTRY_CHARS = 280
+
+
+def validate_word(word: str) -> None:
+    if not word or len(word) > MAX_ENTRY_CHARS:
+        raise ValueError("entry must be 1 to 280 characters")
+    if not word.strip() or len(word.split()) != 1:
+        raise ValueError("entry must be exactly one word")
+
 
 def main() -> None:
+    validate_word(WORD)
     output_dir = os.path.dirname(OUTPUT_PATH)
     os.makedirs(output_dir, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
